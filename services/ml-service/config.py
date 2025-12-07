@@ -1,0 +1,36 @@
+# ML Service Configuration
+
+# Server Configuration
+HOST = "0.0.0.0"
+PORT = 8081
+
+# Model Configuration
+ISOLATION_FOREST_CONTAMINATION = 0.1
+AUTOENCODER_ENCODING_DIM = 8
+AUTOENCODER_THRESHOLD_PERCENTILE = 95.0
+STATISTICAL_Z_THRESHOLD = 3.0
+DRIFT_P_VALUE_THRESHOLD = 0.05
+
+# Training Configuration
+AUTOENCODER_EPOCHS = 50
+AUTOENCODER_BATCH_SIZE = 32
+AUTOENCODER_VALIDATION_SPLIT = 0.2
+
+# Feature Engineering
+MAX_CARDINALITY_THRESHOLD = 100
+HIGH_CORRELATION_THRESHOLD = 0.8
+OUTLIER_IQR_MULTIPLIER = 1.5
+
+# Model Persistence
+MODEL_SAVE_DIR = "./saved_models"
+ISOLATION_FOREST_MODEL_PATH = f"{MODEL_SAVE_DIR}/isolation_forest"
+AUTOENCODER_MODEL_PATH = f"{MODEL_SAVE_DIR}/autoencoder"
+
+# Logging
+LOG_LEVEL = "INFO"
+LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Performance
+MAX_SAMPLE_SIZE_FOR_NORMALITY_TEST = 5000
+PARALLEL_PROCESSING = True
+N_JOBS = -1  # Use all available cores
